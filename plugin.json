@@ -2,8 +2,8 @@
   "abi": 1,
   "id": "qobuz",
   "name": "Qobuz",
-  "version": "1.0.0",
-  "description": "Qobuz music provider for cliamp",
+  "version": "1.1.0",
+  "description": "Connect your Qobuz library and choose the audio quality.",
   "permissions": [
     "provider",
     "http",
@@ -33,11 +33,11 @@
   "fields": [
     {
       "key": "app_id",
-      "label": "App id"
+      "label": "Application ID"
     },
     {
       "key": "app_secret",
-      "label": "App secret",
+      "label": "Application secret",
       "secret": true
     },
     {

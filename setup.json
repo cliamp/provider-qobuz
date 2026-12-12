@@ -1,0 +1,32 @@
+{
+  "intro": "Connect your Qobuz library and choose the audio quality.",
+  "needs": [
+    "A Qobuz application ID and secret",
+    "An eligible Qobuz subscription"
+  ],
+  "next": "Open Qobuz and press Enter to sign in. Complete authorization in your browser.",
+  "fields": {
+    "app_id": {
+      "help": "Use the ID of your registered Qobuz application.",
+      "required": true
+    },
+    "app_secret": {
+      "help": "Enter the secret for this application.",
+      "required": true
+    },
+    "private_key": {
+      "help": "Optional. Supply a key only if your application requires one."
+    },
+    "quality": {
+      "help": "5: MP3. 6: CD quality. 7: up to 96 kHz. 27: up to 192 kHz.",
+      "default": "6",
+      "choices": [
+        "5",
+        "6",
+        "7",
+        "27"
+      ]
+    }
+  },
+  "shortcut": "Q"
+}
