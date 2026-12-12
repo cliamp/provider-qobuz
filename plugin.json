@@ -1,0 +1,56 @@
+{
+  "abi": 1,
+  "id": "qobuz",
+  "name": "Qobuz",
+  "version": "1.0.0",
+  "description": "Qobuz music provider for cliamp",
+  "permissions": [
+    "provider",
+    "http",
+    "credentials",
+    "browser"
+  ],
+  "commands": [
+    "check"
+  ],
+  "provider": {
+    "features": [
+      "search",
+      "artists",
+      "albums",
+      "refresh",
+      "auth",
+      "resolve"
+    ],
+    "legacy_prefix": "qobuz://track/",
+    "album_sort": [
+      {
+        "id": "favorites",
+        "name": "Favorite Albums"
+      }
+    ]
+  },
+  "fields": [
+    {
+      "key": "app_id",
+      "label": "App id"
+    },
+    {
+      "key": "app_secret",
+      "label": "App secret",
+      "secret": true
+    },
+    {
+      "key": "private_key",
+      "label": "Private key",
+      "secret": true
+    },
+    {
+      "key": "quality",
+      "label": "Quality"
+    }
+  ],
+  "events": [
+    "app.quit"
+  ]
+}
