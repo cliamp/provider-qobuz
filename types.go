@@ -14,6 +14,16 @@ type apiGenre struct {
 	Name string `json:"name"`
 }
 
+// apiImage holds the Qobuz cover URLs. Large is the 600px rendition the
+// provider publishes; the others are fallbacks when an album only has a
+// smaller image.
+type apiImage struct {
+	Small      string `json:"small"`
+	Thumbnail  string `json:"thumbnail"`
+	Large      string `json:"large"`
+	ExtraLarge string `json:"extralarge"`
+}
+
 // apiAlbum is the Qobuz album object. Tracks is populated only when the request
 // asks for the "tracks" extra (e.g. album/get).
 type apiAlbum struct {
@@ -24,6 +34,7 @@ type apiAlbum struct {
 	ReleaseDateOriginal string        `json:"release_date_original"`
 	Genre               apiGenre      `json:"genre"`
 	Artist              apiArtist     `json:"artist"`
+	Image               apiImage      `json:"image"`
 	Tracks              *apiTrackList `json:"tracks"`
 }
 
