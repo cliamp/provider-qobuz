@@ -292,8 +292,10 @@ func TestListsCarryTrackURIs(t *testing.T) {
 }
 
 func TestTrackFromAPI(t *testing.T) {
-	fallback := &apiAlbum{Title: "Fallback", ReleaseDateOriginal: "1999-05-01", Artist: apiArtist{Name: "Album Artist"}, Genre: apiGenre{Name: "Jazz"}}
-	own := &apiAlbum{Title: "Own", ReleaseDateOriginal: "2021-01-02", Genre: apiGenre{Name: "Rock"}}
+	fallback := &apiAlbum{Title: "Fallback", ReleaseDateOriginal: "1999-05-01", Artist: apiArtist{Name: "Album Artist"}, Genre: apiGenre{Name: "Jazz"},
+		Image: apiImage{Thumbnail: "http://static.qobuz.com/images/covers/aa/bb/fallback_100.jpg"}}
+	own := &apiAlbum{Title: "Own", ReleaseDateOriginal: "2021-01-02", Genre: apiGenre{Name: "Rock"},
+		Image: apiImage{Large: "https://static.qobuz.com/images/covers/42/54/0060252795442_600.jpg"}}
 	tests := []struct {
 		name           string
 		track          apiTrack
@@ -303,6 +305,7 @@ func TestTrackFromAPI(t *testing.T) {
 		wantAlbum      string
 		wantGenre      string
 		wantYear       int
+		wantArt        string
 		wantUnplayable bool
 	}{
 		{
@@ -313,6 +316,7 @@ func TestTrackFromAPI(t *testing.T) {
 			wantAlbum:  "Own",
 			wantGenre:  "Rock",
 			wantYear:   2021,
+			wantArt:    "https://static.qobuz.com/images/covers/42/54/0060252795442_600.jpg",
 		},
 		{
 			name:           "not streamable",
@@ -329,6 +333,7 @@ func TestTrackFromAPI(t *testing.T) {
 			wantAlbum:  "Fallback",
 			wantGenre:  "Jazz",
 			wantYear:   1999,
+			wantArt:    "https://static.qobuz.com/images/covers/aa/bb/fallback_100.jpg",
 		},
 		{
 			name:      "own album wins over fallback",
@@ -338,6 +343,7 @@ func TestTrackFromAPI(t *testing.T) {
 			wantAlbum: "Own",
 			wantGenre: "Rock",
 			wantYear:  2021,
+			wantArt:   "https://static.qobuz.com/images/covers/42/54/0060252795442_600.jpg",
 		},
 	}
 	for _, tt := range tests {
@@ -349,6 +355,9 @@ func TestTrackFromAPI(t *testing.T) {
 			if tr.Title != tt.track.Title || tr.Artist != tt.wantArtist || tr.Album != tt.wantAlbum ||
 				tr.Genre != tt.wantGenre || tr.Year != tt.wantYear {
 				t.Errorf("track = %+v", tr)
+			}
+			if tr.AlbumArtURL != tt.wantArt {
+				t.Errorf("AlbumArtURL = %q, want %q", tr.AlbumArtURL, tt.wantArt)
 			}
 			if !tr.Stream || tr.Unplayable != tt.wantUnplayable {
 				t.Errorf("Stream = %v, Unplayable = %v, want true, %v", tr.Stream, tr.Unplayable, tt.wantUnplayable)

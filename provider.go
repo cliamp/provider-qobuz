@@ -509,12 +509,33 @@ func trackFromAPI(t apiTrack, albumFallback *apiAlbum) playlist.Track {
 		track.Album = album.Title
 		track.Genre = album.Genre.Name
 		track.Year = provider.YearFromDate(album.ReleaseDateOriginal)
+		track.AlbumArtURL = albumCoverURL(album.Image)
 	}
 
 	if !t.Streamable {
 		track.Unplayable = true
 	}
 	return track
+}
+
+// albumCoverURL returns the largest cover Qobuz supplied. The API hands out
+// public static.qobuz.com URLs; the scheme is upgraded when an older response
+// still names http, because the daemon publishes only HTTPS.
+func albumCoverURL(image apiImage) string {
+	for _, raw := range []string{image.Large, image.ExtraLarge, image.Thumbnail, image.Small} {
+		url := strings.TrimSpace(raw)
+		if url == "" {
+			continue
+		}
+		if strings.HasPrefix(url, "http://") {
+			return "https://" + strings.TrimPrefix(url, "http://")
+		}
+		if strings.HasPrefix(url, "//") {
+			return "https:" + url
+		}
+		return url
+	}
+	return ""
 }
 
 // ResolveSource turns a qobuz://track/<id> URI into a signed stream URL when
